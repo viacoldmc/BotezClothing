@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Botez · Tienda en línea</title>
+  <meta name="claude:search" content="Botez: tienda de ropa en línea en español con contenido ilustrativo hecho con IA. Portada 3D con paneles de cristal, perchero interactivo de una sola barra donde la prenda bajo el cursor se destaca, catálogo con filtros, carrito, ficha de producto con color y talla y contacto. Estilo pastel con efecto de cristal esmerilado.">
+
+  <meta name="description" content="Tienda en línea de ropa: consulta cada prenda, elige tu talla y haz tu pedido.">
+  <meta name="theme-color" content="#F5F0FB">
+  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* .js: la página usa JavaScript. .intro-on: la entrada animada está en curso (js/intro.js la cierra;
+       si algo fallara, este temporizador la quita a los 8 s para no bloquear la tienda). */
+    (function (d) { var r = d.documentElement; r.classList.add('js', 'intro-on');
+      setTimeout(function () { r.classList.remove('intro-on'); var i = d.querySelector('[data-intro]'); if (i && i.parentNode) i.parentNode.removeChild(i); }, 8000); })(document);
+  </script>
+</head>
+<body>
+  <!-- ENTRADA ANIMADA: telón de cristal con el nombre; se abre cuando la portada está lista -->
+  <div class="intro" data-intro aria-hidden="true">
+    <i class="intro-pane intro-pane--l"></i><i class="intro-pane intro-pane--r"></i>
+    <div class="intro-mark">
+      <span class="intro-word" data-intro-word><span style="--i:0">B</span><span style="--i:1">o</span><span style="--i:2">t</span><span style="--i:3">e</span><span style="--i:4">z</span></span>
+      <i class="intro-line"></i>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#perchero">Saltar al contenido</a>
+
+  <!-- Fondo continuo: luz pastel + textura de cristal esmerilado -->
+  <div class="ambient" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="pane-sheen" aria-hidden="true"></div>
+
+  <!-- ENCABEZADO -->
+  <header class="site-header" id="site-header">
+    <div class="header-bar">
+      <a class="brand" href="#inicio" data-brand-name>Botez</a>
+      <nav class="nav" aria-label="Secciones de la tienda">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn--primary btn--sm" data-action="order">Hacer pedido</button>
+        <button type="button" class="icon-btn cart-btn" data-action="open-cart" aria-label="Abrir carrito, 0 artículos">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.2a1.6 1.6 0 0 1-1.6 1.4H8.1a1.6 1.6 0 0 1-1.6-1.4l-1-11.2Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+          <span class="cart-count" data-cart-count aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-stage" data-hero-stage aria-hidden="true">
+        <div class="hero-poster"></div>
+        <canvas class="hero-canvas" data-hero-canvas></canvas>
+      </div>
+      <div class="hero-copy">
+        <h1 class="hero-title" id="hero-title"><span data-brand-name>Botez</span></h1>
+      </div>
+      <a class="scroll-cue" href="#perchero"><span>Explora</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- PERCHERO INTERACTIVO -->
+    <section class="section rack-section" id="perchero" aria-labelledby="rack-title">
+      <h2 class="sr-only" id="rack-title">Perchero de prendas</h2>
+      <div class="rack" data-rack>
+        <div class="rack-viewport" data-rack-viewport>
+          <div class="rack-track" data-rack-track>
+            <span class="rack-cord rack-cord--l" aria-hidden="true"></span>
+            <span class="rack-cord rack-cord--r" aria-hidden="true"></span>
+            <span class="rack-rail" aria-hidden="true"></span>
+            <div class="rack-items" role="group" aria-label="Prendas del perchero" data-rack-items></div>
+          </div>
+        </div>
+        <p class="rack-hint" data-rack-hint><i aria-hidden="true"></i><span>Toca una prenda para verla</span></p>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="section catalog" id="catalogo" aria-labelledby="catalog-title">
+      <div class="wrap catalog-wrap">
+        <header class="catalog-head reveal">
+          <h2 class="section-title" id="catalog-title">Todas las <em>prendas</em></h2>
+          <div class="filters" role="group" aria-label="Filtrar por categoría" data-filters></div>
+        </header>
+        <p class="sr-only" role="status" aria-live="polite" data-catalog-status></p>
+        <div class="grid" data-catalog></div>
+      </div>
+    </section>
+
+    <!-- PERSONAS CON LA MARCA -->
+    <section class="section looks" id="personas" aria-labelledby="looks-title">
+      <div class="wrap looks-wrap">
+        <h2 class="sr-only" id="looks-title">Personas con la marca</h2>
+        <div class="looks-grid" data-looks></div>
+      </div>
+    </section>
+
+    <!-- CONTACTO Y PEDIDOS -->
+    <section class="section contact" id="contacto" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel glass glass--strong reveal" data-sheen>
+          <h2 class="section-title" id="contact-title">¿Dudas o listo <em>para pedir</em>?</h2>
+          <p class="section-lead">Escríbenos directamente: resolvemos tus preguntas y tomamos tu pedido.</p>
+          <div class="contact-cta">
+            <button type="button" class="btn btn--primary btn--lg" data-action="contact-question">Resolver una duda</button>
+            <button type="button" class="btn btn--glass btn--lg" data-action="order">Realizar un pedido</button>
+          </div>
+          <ul class="contact-links" data-contact-links></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong data-brand-name>Botez</strong> · <span data-footer-note></span>© <span data-year></span></p>
+      <p class="ai-notice" data-ai-notice>Contenido ilustrativo hecho con IA</p>
+    </div>
+  </footer>
+
+  <!-- FICHA DE PRODUCTO -->
+  <dialog id="product-dialog" class="sheet glass glass--strong" aria-labelledby="pd-title"></dialog>
+
+  <!-- CARRITO -->
+  <dialog id="cart-dialog" class="drawer glass glass--strong" aria-labelledby="cart-title"></dialog>
+
+  <!-- COMPRA / MÉTODOS DE PAGO -->
+  <dialog id="checkout-dialog" class="modal glass glass--strong" aria-labelledby="co-title"></dialog>
+
+  <!-- AVISOS -->
+  <dialog id="notice-dialog" class="modal modal--small glass glass--strong" aria-labelledby="nt-title"></dialog>
+
+  <div class="toast-region" role="status" aria-live="polite" data-toasts></div>
+
+  <noscript><p class="noscript">Esta tienda necesita JavaScript para mostrar las prendas y el carrito.</p></noscript>
+
+  <script src="data/store-config.js"></script>
+  <script src="data/products.js"></script>
+  <script src="data/content.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/hero-assets.js"></script>
+  <script src="js/hero3d.js"></script>
+  <script src="js/rack.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
